@@ -6,7 +6,7 @@
   "compileType": "miniprogram",
   "projectname": "wechat-tidy",
   "description": "微信文章助手 - 智能总结每天收藏的文章",
-  "appid": "wx9f8276ca3381e294",
+  "appid": "your-app-id",
   "setting": {
     "urlCheck": true,
     "es6": true,
