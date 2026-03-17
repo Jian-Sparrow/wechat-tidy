@@ -1,0 +1,97 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 链接输入区域 -->
+  <view class="input-section card">
+    <view class="input-wrapper" bindtap="onInputTap">
+      <text class="input-icon">🔗</text>
+      <input
+        class="url-input"
+        type="text"
+        placeholder="粘贴文章链接..."
+        value="{{inputUrl}}"
+        bindinput="onInputChange"
+        bindconfirm="onSubmit"
+      />
+    </view>
+    <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{!inputUrl || submitting}}">
+      {{submitting ? '解析中...' : '添加文章'}}
+    </button>
+
+    <!-- 剪贴板提示 -->
+    <view class="clipboard-tip" wx:if="{{clipboardUrl}}" bindtap="useClipboardUrl">
+      <text class="tip-text">检测到剪贴板有文章链接，点击使用</text>
+      <text class="tip-action">使用</text>
+    </view>
+  </view>
+
+  <!-- 今日统计 & 操作 -->
+  <view class="stats-section" wx:if="{{todayCount > 0}}">
+    <text class="stats-text">今日已收藏 {{todayCount}} 篇</text>
+    <button class="btn-summarize-all" bindtap="onSummarizeAll" wx:if="{{pendingCount > 0}}" disabled="{{summarizingAll}}">
+      {{summarizingAll ? '总结中...' : '立即总结全部(' + pendingCount + '篇)'}}
+    </button>
+  </view>
+
+  <!-- 文章列表 -->
+  <view class="article-list">
+    <block wx:if="{{articles.length > 0}}">
+      <view
+        class="article-item card"
+        wx:for="{{articles}}"
+        wx:key="id"
+        bindtap="onArticleTap"
+        data-id="{{item.id}}"
+      >
+        <view class="article-header">
+          <text class="article-title">{{item.title}}</text>
+          <view class="article-status">
+            <text class="tag {{item.status === 'summarized' ? 'tag-summarized' : 'tag-pending'}}">
+              {{item.status === 'summarized' ? '已总结' : '待总结'}}
+            </text>
+          </view>
+        </view>
+        <view class="article-meta">
+          <text class="article-source">{{item.source}}</text>
+          <text class="article-time">{{item.addedAtText}}</text>
+        </view>
+        <view class="article-actions">
+          <text class="action-btn" catchtap="onViewSummary" data-id="{{item.id}}" wx:if="{{item.status === 'summarized'}}">查看摘要</text>
+          <text class="action-btn highlight" catchtap="onSummarizeOne" data-id="{{item.id}}" wx:if="{{item.status === 'pending'}}">立即总结</text>
+          <text class="action-btn" catchtap="onViewOriginal" data-url="{{item.originalUrl}}" wx:if="{{item.originalUrl}}">查看原文</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && articles.length === 0}}">
+      <view class="empty-icon">📭</view>
+      <text>还没有收藏文章</text>
+      <text class="empty-hint">复制公众号文章链接，粘贴到上方输入框</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore && articles.length > 0}}">
+      <text wx:if="{{loadingMore}}">加载中...</text>
+      <text wx:else bindtap="loadMore">加载更多</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && articles.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>
+
+<!-- 登录弹窗 -->
+<van-dialog
+  use-slot
+  title="授权登录"
+  show="{{showLoginDialog}}"
+  show-cancel-button
+  bind:confirm="onLoginConfirm"
+  bind:cancel="onLoginCancel"
+>
+  <view class="login-content">
+    <text>使用微信文章助手需要授权登录</text>
+  </view>
+</van-dialog>

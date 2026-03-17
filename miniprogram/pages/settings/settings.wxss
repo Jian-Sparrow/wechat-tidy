@@ -1,0 +1,81 @@
+/* pages/settings/settings.wxss */
+
+.container {
+  padding: 24rpx;
+  padding-bottom: 32rpx;
+}
+
+.section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: var(--text-hint);
+  padding: 16rpx 8rpx;
+}
+
+.setting-list {
+  padding: 0;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-left {
+  display: flex;
+  align-items: center;
+}
+
+.setting-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.setting-right {
+  display: flex;
+  align-items: center;
+}
+
+.setting-value {
+  font-size: 28rpx;
+  color: var(--text-hint);
+  margin-right: 8rpx;
+}
+
+.setting-value.subscribed {
+  color: var(--success-color);
+}
+
+.arrow {
+  font-size: 28rpx;
+  color: var(--text-hint);
+  margin-left: 8rpx;
+}
+
+/* 时间选择器 */
+.time-picker {
+  padding: 32rpx;
+}
+
+/* 推送类型说明 */
+.push-type-desc {
+  font-size: 24rpx;
+  color: var(--text-hint);
+  padding: 16rpx 32rpx;
+  background-color: var(--bg-page);
+}

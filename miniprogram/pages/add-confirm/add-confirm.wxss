@@ -1,0 +1,122 @@
+/* pages/add-confirm/add-confirm.wxss */
+
+.container {
+  padding: 24rpx;
+}
+
+.article-preview {
+  padding: 32rpx;
+}
+
+.article-info {
+  display: flex;
+  margin-bottom: 32rpx;
+}
+
+.article-cover {
+  width: 160rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background-color: var(--bg-page);
+}
+
+.article-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.article-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.source-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.article-source {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+.tip-section {
+  padding: 20rpx;
+  background-color: var(--primary-light);
+  border-radius: 8rpx;
+  margin-bottom: 32rpx;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 24rpx;
+}
+
+.cancel-btn,
+.confirm-btn {
+  flex: 1;
+  margin: 0;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 48rpx;
+}
+
+.loading-state text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+/* 错误状态 */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 48rpx;
+}
+
+.error-state image {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 24rpx;
+}
+
+.error-state text {
+  font-size: 28rpx;
+  color: var(--text-hint);
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.retry-btn {
+  width: 200rpx;
+}

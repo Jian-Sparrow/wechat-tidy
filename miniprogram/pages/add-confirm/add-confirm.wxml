@@ -1,0 +1,42 @@
+<!--pages/add-confirm/add-confirm.wxml-->
+<view class="container">
+  <view class="article-preview card" wx:if="{{article}}">
+    <!-- 文章信息 -->
+    <view class="article-info">
+      <image class="article-cover" src="{{article.cover}}" mode="aspectFill" wx:if="{{article.cover}}"></image>
+      <view class="article-content">
+        <text class="article-title">{{article.title}}</text>
+        <view class="article-meta">
+          <text class="source-icon">📱</text>
+          <text class="article-source">{{article.source}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tip-section">
+      <text class="tip-text">添加后将自动生成智能摘要</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-secondary cancel-btn" bindtap="onCancel">取消</button>
+      <button class="btn-primary confirm-btn" bindtap="onConfirm" disabled="{{submitting}}">
+        {{submitting ? '添加中...' : '确认添加'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <van-loading size="48rpx" color="#4A90D9" />
+    <text>正在解析文章...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-state" wx:if="{{error}}">
+    <image src="/assets/images/error.png" mode="aspectFit"></image>
+    <text>{{error}}</text>
+    <button class="btn-primary retry-btn" bindtap="onRetry">重试</button>
+  </view>
+</view>

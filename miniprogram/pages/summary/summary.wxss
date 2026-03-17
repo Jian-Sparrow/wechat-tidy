@@ -1,0 +1,187 @@
+/* pages/summary/summary.wxss */
+
+.container {
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+}
+
+/* 文章头部 */
+.article-header {
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.article-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+/* 通用段落 */
+.section {
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.section-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.section-body {
+  padding: 8rpx 0;
+}
+
+/* 摘要文本 */
+.summary-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* 观点列表 */
+.point-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.point-item:last-child {
+  margin-bottom: 0;
+}
+
+.point-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 500;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.point-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 关键要点 */
+.highlight-item {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.highlight-item:last-child {
+  margin-bottom: 0;
+}
+
+.highlight-dot {
+  font-size: 28rpx;
+  color: var(--primary-color);
+  margin-right: 12rpx;
+}
+
+.highlight-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 底部操作 */
+.bottom-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx;
+  background-color: #FFFFFF;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.btn-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 48rpx;
+}
+
+.loading-state text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+/* 错误状态 */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 48rpx;
+}
+
+.error-state image {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 24rpx;
+}
+
+.error-state text {
+  font-size: 28rpx;
+  color: var(--text-hint);
+  margin-bottom: 32rpx;
+}
+
+.retry-btn {
+  width: 200rpx;
+}

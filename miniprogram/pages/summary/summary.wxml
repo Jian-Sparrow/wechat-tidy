@@ -1,0 +1,77 @@
+<!--pages/summary/summary.wxml-->
+<view class="container">
+  <view class="summary-content" wx:if="{{!loading && summary}}">
+    <!-- 文章信息 -->
+    <view class="article-header card">
+      <text class="article-title">{{article.title}}</text>
+      <view class="article-meta">
+        <text class="meta-item">来源: {{article.source}}</text>
+        <text class="meta-item">收藏于 {{article.addedAtText}}</text>
+      </view>
+    </view>
+
+    <!-- 内容摘要 -->
+    <view class="section card">
+      <view class="section-header">
+        <text class="section-icon">📝</text>
+        <text class="section-title">内容摘要</text>
+      </view>
+      <view class="section-body">
+        <text class="summary-text">{{summary.contentSummary}}</text>
+      </view>
+    </view>
+
+    <!-- 核心观点 -->
+    <view class="section card" wx:if="{{summary.keyPoints && summary.keyPoints.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">💡</text>
+        <text class="section-title">核心观点</text>
+      </view>
+      <view class="section-body">
+        <view class="point-item" wx:for="{{summary.keyPoints}}" wx:key="index">
+          <text class="point-index">{{index + 1}}</text>
+          <text class="point-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关键要点 -->
+    <view class="section card" wx:if="{{summary.highlights && summary.highlights.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">🔑</text>
+        <text class="section-title">关键要点</text>
+      </view>
+      <view class="section-body">
+        <view class="highlight-item" wx:for="{{summary.highlights}}" wx:key="index">
+          <text class="highlight-dot">•</text>
+          <text class="highlight-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="bottom-actions">
+      <button class="btn-secondary action-btn" bindtap="onViewOriginal">
+        <text class="btn-icon">🔗</text>
+        查看原文
+      </button>
+      <button class="btn-primary action-btn" bindtap="onShare">
+        <text class="btn-icon">📤</text>
+        分享摘要
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <van-loading size="48rpx" color="#4A90D9" />
+    <text>正在加载摘要...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-state" wx:if="{{!loading && error}}">
+    <image src="/assets/images/error.png" mode="aspectFit"></image>
+    <text>{{error}}</text>
+    <button class="btn-primary retry-btn" bindtap="onRetry">重新加载</button>
+  </view>
+</view>

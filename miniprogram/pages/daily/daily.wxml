@@ -1,0 +1,90 @@
+<!--pages/daily/daily.wxml-->
+<view class="container">
+  <!-- 今日汇总 -->
+  <view class="daily-summary" wx:if="{{!loading && todaySummary}}">
+    <!-- 日期标题 -->
+    <view class="date-header card">
+      <text class="date-title">{{todaySummary.dateText}}</text>
+      <text class="date-count">今日收藏 {{todaySummary.articleCount}} 篇文章</text>
+      <button class="btn-regenerate" bindtap="onGenerateDaily" disabled="{{generating}}">
+        {{generating ? '生成中...' : '重新生成'}}
+      </button>
+    </view>
+
+    <!-- 今日概览 -->
+    <view class="section card">
+      <view class="section-header">
+        <text class="section-title">📝 今日概览</text>
+      </view>
+      <view class="section-body">
+        <text class="overview-text">{{todaySummary.overview}}</text>
+        <view class="topic-tags" wx:if="{{todaySummary.topics && todaySummary.topics.length > 0}}">
+          <text class="topic-tag" wx:for="{{todaySummary.topics}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 文章摘要列表 -->
+    <view class="section card">
+      <view class="section-header">
+        <text class="section-title">📚 文章摘要</text>
+      </view>
+      <view class="article-list">
+        <view
+          class="article-item"
+          wx:for="{{todaySummary.articles}}"
+          wx:key="id"
+          bindtap="onArticleTap"
+          data-id="{{item.id}}"
+        >
+          <text class="article-title">{{item.title}}</text>
+          <text class="article-summary">{{item.briefSummary}}</text>
+          <text class="view-detail">查看详情 ></text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日启发 -->
+    <view class="section card" wx:if="{{todaySummary.insights}}">
+      <view class="section-header">
+        <text class="section-title">💡 今日启发</text>
+      </view>
+      <view class="section-body">
+        <text class="insights-text">{{todaySummary.insights}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 - 今天还没有日报 -->
+  <view class="empty-state" wx:if="{{!loading && !todaySummary}}">
+    <view class="empty-icon">📊</view>
+    <text class="empty-title">今日日报</text>
+
+    <view class="today-stats" wx:if="{{todayArticles > 0}}">
+      <text class="stats-text">今日已收藏 <text class="highlight">{{todayArticles}}</text> 篇文章</text>
+      <text class="stats-text">已总结 <text class="highlight">{{summarizedCount}}</text> 篇</text>
+
+      <view class="action-area" wx:if="{{summarizedCount > 0}}">
+        <button class="btn-generate" bindtap="onGenerateDaily" disabled="{{generating}}">
+          {{generating ? '生成中...' : '生成今日日报'}}
+        </button>
+        <text class="action-hint">基于已总结的文章生成日报</text>
+      </view>
+
+      <view class="action-area" wx:else>
+        <text class="action-hint warn">请先在首页总结文章，再生成日报</text>
+        <navigator url="/pages/index/index" class="nav-link">去首页总结文章</navigator>
+      </view>
+    </view>
+
+    <view class="today-stats" wx:else>
+      <text class="stats-text empty">今天还没有收藏文章</text>
+      <navigator url="/pages/index/index" class="nav-link">去添加文章</navigator>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>正在加载...</text>
+  </view>
+</view>
